@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opus 4.7 Prompt Writer"
+  short_description: "Craft optimized long-horizon Claude coding prompts"
+  default_prompt: "Use $opus-4-7-prompt-writer to draft or refine a Claude Opus 4.7 prompt for an agentic coding or tool-use task."

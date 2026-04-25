@@ -1,0 +1,20 @@
+{
+  "name": "yz5e-skills",
+  "owner": {
+    "name": "yz5e"
+  },
+  "metadata": {
+    "description": "Cross-platform agent skills for Claude Code and Codex.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "opus-4-7-prompt-writer",
+      "description": "Write or refine prompts for Claude Opus 4.7 for long-horizon coding, debugging, migrations, tool use, and validation-heavy execution.",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "skills": ["./skills/opus-4-7-prompt-writer"]
+    }
+  ]
+}
