@@ -15,6 +15,22 @@
       "strict": false,
       "version": "0.1.0",
       "skills": ["./skills/opus-4-7-prompt-writer"]
+    },
+    {
+      "name": "gpt-5-5-prompt-writer",
+      "description": "Write or refine prompts for GPT-5.5 / Codex CLI for outcome-first agentic coding, with Codex-style XML blocks, completeness contracts, verification loops, and deliberate reasoning.effort and text.verbosity.",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "skills": ["./skills/gpt-5-5-prompt-writer"]
+    },
+    {
+      "name": "forge",
+      "description": "Interview-driven prompt forging for Claude Opus 4.7 or GPT-5.5 / Codex coding and agentic tasks. Uses AskUserQuestion in Claude Code or a numbered text fallback in Codex, then outputs a polished XML-tagged prompt (per-target) or a .forge/SPEC.md handoff.",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "skills": ["./skills/forge"]
     }
   ]
 }

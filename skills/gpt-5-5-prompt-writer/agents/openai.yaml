@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPT-5.5 Prompt Writer"
+  short_description: "Craft optimized GPT-5.5 / Codex coding prompts"
+  default_prompt: "Use $gpt-5-5-prompt-writer to draft or refine a GPT-5.5 / Codex prompt for an agentic coding or tool-use task."

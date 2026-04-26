@@ -26,7 +26,7 @@ Before writing the prompt, extract:
 - The objective: what must be changed, fixed, implemented, or reviewed.
 - The environment: repo path, branch, local services, tools, runtime, secrets assumptions.
 - The constraints: files or systems that must not be touched, style rules, required docs, approval limits.
-- The validation surface: unit tests, integration tests, Playwright, Docker, local Supabase, build, lint, smoke checks.
+- The validation surface: tests, build, lint, integration suites, smoke checks, manual verification, or whatever the project actually uses. Let the user name their own checks instead of assuming any specific stack.
 - The completion rule: what must be true before the model may stop.
 
 If the user supplied a spec or earlier review findings, turn those into explicit required work items. Do not leave them implicit.
@@ -78,15 +78,14 @@ If persistence matters, tell Claude to continue until the work is implemented an
 
 Name the exact commands and required services. Good prompts do not say "test thoroughly"; they say exactly what must run.
 
-For local infra tasks, spell out startup expectations:
+For tasks with local infrastructure, spell out startup expectations using whatever the project actually uses, named by the user, not assumed:
 
-- Start local Docker services if required.
-- Start local Supabase if required.
-- Apply local migrations if required.
-- Start the app and worker if the workflow depends on them.
-- Run Playwright only against the correct local environment.
+- Start any required services (databases, queues, container runtimes, dev servers).
+- Apply any required schema or data migrations.
+- Start any worker or background processes the workflow depends on.
+- Run end-to-end or browser checks only against the correct local environment.
 
-If the prompt requires Playwright, Docker, and local Supabase, say that success is not complete until those paths have been exercised and any failures addressed or reported with evidence.
+If the prompt requires running multiple services or end-to-end checks, say that success is not complete until those paths have been exercised and any failures addressed or reported with evidence.
 
 ## Template
 
@@ -136,10 +135,7 @@ Implement the required changes fully. Do not stop at analysis or partial fixes. 
   - {{command_1}}
   - {{command_2}}
   - {{command_3}}
-- Required environments:
-  - Docker: {{docker_requirements}}
-  - Supabase: {{supabase_requirements}}
-  - Browser/Playwright: {{playwright_requirements}}
+- Required services or environments: {{services_named_by_user}}
 - Rerun the relevant checks after material fixes.
 </validation>
 
@@ -172,7 +168,7 @@ Before returning a prompt, verify that it:
 
 - names the exact implementation scope
 - names the exact validation commands
-- states whether local Docker and Supabase must be started
-- states whether Playwright must be run
+- names any required services or environments and how to start them
 - tells Claude not to stop at analysis
 - tells Claude what counts as done
+- uses no tech-stack names the user did not mention
