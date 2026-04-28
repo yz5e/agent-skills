@@ -31,6 +31,14 @@
       "strict": false,
       "version": "0.1.0",
       "skills": ["./skills/forge"]
+    },
+    {
+      "name": "code-simplifier",
+      "description": "Simplify recently changed code for clarity, reuse, and efficiency without changing behavior. Primarily for Codex; Claude Code users have built-in /simplify.",
+      "source": "./",
+      "strict": false,
+      "version": "0.1.0",
+      "skills": ["./skills/code-simplifier"]
     }
   ]
 }
